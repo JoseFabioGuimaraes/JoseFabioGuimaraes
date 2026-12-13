@@ -19,11 +19,20 @@ jobs:
     timeout-minutes: 5
 
     steps:
+      - name: Check private stats token
+        env:
+          PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
+        run: |
+          if [ -z "$PAT_TOKEN" ]; then
+            echo "::error::Configure PAT_TOKEN as a repository secret to read private stats."
+            exit 1
+          fi
+
       - name: Generate stats.svg
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: stats
-          options: username=${{ github.repository_owner }}&hide_title=false&hide_rank=false&show_icons=true&include_all_commits=false&count_private=false&disable_animations=false&theme=default&locale=en&hide_border=true&exclude_repo=REPOSITORIO1,REPOSITORIO2
+          options: username=${{ github.repository_owner }}&hide_title=false&hide_rank=false&show_icons=true&include_all_commits=false&role=OWNER,ORGANIZATION_MEMBER,COLLABORATOR&disable_animations=false&theme=default&locale=en&hide_border=true
           path: dist/stats.svg
           token: ${{ secrets.PAT_TOKEN }}
           fail_on_error: true
@@ -34,4 +43,4 @@ jobs:
           target_branch: stats-output
           build_dir: dist
         env:
-          GITHUB_TOKEN: ${{ secrets.PAT_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
