@@ -67,7 +67,7 @@
 
 <div data-importer="stats" align="center">
   <img src="https://raw.githubusercontent.com/josefabioguimaraes/josefabioguimaraes/stats-output/stats.svg" height="150" alt="stats graph"  />
-  <img src="https://raw.githubusercontent.com/josefabioguimaraes/josefabioguimaraes/languages-output/languages.svg" height="150" alt="languages graph"  />
+  <img src="https://raw.githubusercontent.com/josefabioguimaraes/josefabioguimaraes/languages-output/languages.svg" height="200" alt="languages graph"  />
 </div>
 
 ###

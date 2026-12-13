@@ -31,7 +31,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: top-langs
-          options: username=${{ github.repository_owner }}&locale=en&hide_title=false&layout=compact&card_width=320&langs_count=5&role=OWNER,ORGANIZATION_MEMBER,COLLABORATOR&theme=default&hide_border=true
+          options: username=${{ github.repository_owner }}&locale=en&hide_title=false&layout=compact&card_width=320&langs_count=10&role=OWNER,ORGANIZATION_MEMBER,COLLABORATOR&theme=default&hide_border=true
           path: dist/languages.svg
           token: ${{ secrets.PAT_TOKEN }}
           fail_on_error: true
