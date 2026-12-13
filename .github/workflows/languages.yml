@@ -31,18 +31,18 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.PAT_TOKEN }}
         run: |
-          summary=$(gh api graphql -f query='query { viewer { repositories(first: 100, affiliations: [OWNER, ORGANIZATION_MEMBER, COLLABORATOR], privacy: PRIVATE) { totalCount nodes { languages(first: 100) { nodes { name } } } } } }' \
-            --jq '.data.viewer.repositories as $repos | "private_repositories=\($repos.totalCount) private_kotlin_repositories=\([$repos.nodes[] | select(any(.languages.nodes[]; .name == "Kotlin"))] | length)"')
+          summary=$(gh api graphql -f query='query { viewer { repositories(first: 100, affiliations: [OWNER], privacy: PRIVATE) { totalCount nodes { languages(first: 100) { nodes { name } } } } } }' \
+            --jq '.data.viewer.repositories as $repos | "owned_private_repositories=\($repos.totalCount) owned_private_kotlin_repositories=\([$repos.nodes[] | select(any(.languages.nodes[]; .name == "Kotlin"))] | length)"')
           echo "$summary"
-          if [[ "$summary" == private_repositories=0* ]]; then
-            echo "::warning::PAT_TOKEN cannot read private repositories. Give it repo and read:user access and authorize organization SSO if required."
+          if [[ "$summary" == owned_private_repositories=0* ]]; then
+            echo "::warning::PAT_TOKEN cannot read private repositories owned by this account. Give it repo and read:user access."
           fi
 
       - name: generate languages.svg
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: top-langs
-          options: username=${{ github.repository_owner }}&locale=en&hide_title=false&layout=compact&card_width=320&langs_count=10&role=OWNER,ORGANIZATION_MEMBER,COLLABORATOR&theme=default&hide_border=true
+          options: username=${{ github.repository_owner }}&locale=en&hide_title=false&layout=compact&card_width=320&langs_count=10&role=OWNER&theme=default&hide_border=true
           path: dist/languages.svg
           token: ${{ secrets.PAT_TOKEN }}
           fail_on_error: true

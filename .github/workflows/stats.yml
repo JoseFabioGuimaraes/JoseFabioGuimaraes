@@ -32,7 +32,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: stats
-          options: username=${{ github.repository_owner }}&hide_title=false&hide_rank=false&show_icons=true&include_all_commits=false&role=OWNER,ORGANIZATION_MEMBER,COLLABORATOR&disable_animations=false&theme=default&locale=en&hide_border=true
+          options: username=${{ github.repository_owner }}&hide_title=false&hide_rank=false&show_icons=true&include_all_commits=false&role=OWNER&disable_animations=false&theme=default&locale=en&hide_border=true
           path: dist/stats.svg
           token: ${{ secrets.PAT_TOKEN }}
           fail_on_error: true
