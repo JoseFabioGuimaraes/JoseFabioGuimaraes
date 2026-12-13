@@ -27,6 +27,13 @@ jobs:
             exit 1
           fi
 
+      - name: Check private language access
+        env:
+          GH_TOKEN: ${{ secrets.PAT_TOKEN }}
+        run: |
+          gh api graphql -f query='query { viewer { repositories(first: 100, affiliations: [OWNER, ORGANIZATION_MEMBER, COLLABORATOR], privacy: PRIVATE) { totalCount nodes { languages(first: 100) { nodes { name } } } } } }' \
+            --jq '.data.viewer.repositories as $repos | "private_repositories=\($repos.totalCount) private_kotlin_repositories=\([$repos.nodes[] | select(any(.languages.nodes[]; .name == "Kotlin"))] | length)"'
+
       - name: generate languages.svg
         uses: stats-organization/github-readme-stats-action@v2
         with:
